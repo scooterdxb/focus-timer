@@ -152,4 +152,8 @@ def run():
     print(c("green", "\n  Great work! See you next time.\n"))
 
 if __name__ == "__main__":
-    run()
+    if len(sys.argv) > 1 and sys.argv[1] in ("--stats", "-s"):
+        show_stats(load_sessions())
+        print()
+    else:
+        run()
